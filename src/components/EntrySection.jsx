@@ -14,22 +14,24 @@ export default function EntrySection({ label, entries }) {
       <div className="space-y-1">
         {entries.map((entry) => {
           const GenericIcon = genericEntryIcons[entry.fallbackIcon] ?? genericEntryIcons.data;
+          const [glowFrom, glowTo = glowFrom] = entry.glow ?? ["var(--primary)"];
           return (
           <motion.a
             key={entry.company}
             href={entry.url}
             target="_blank"
             rel="noopener noreferrer"
+            style={{ "--glow-from": glowFrom, "--glow-to": glowTo }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
             className="group relative -mx-2 flex w-full items-center gap-3 overflow-hidden rounded-lg px-2 py-2 short:py-1 shorter:py-0.5"
           >
-            <span className="pointer-events-none absolute inset-0 -z-10 bg-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <span className="pointer-events-none absolute left-0 top-1/2 h-0 w-0.5 -translate-y-1/2 rounded-full bg-primary opacity-0 shadow-[0_0_8px_var(--primary)] transition-all duration-300 group-hover:h-5 group-hover:opacity-100" />
+            <span className="pointer-events-none entry-glow absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <span className="pointer-events-none absolute left-0 top-1/2 h-0 w-0.5 -translate-y-1/2 rounded-full bg-(--glow-from) opacity-0 shadow-[0_0_8px_var(--glow-from)] transition-all duration-300 group-hover:h-5 group-hover:opacity-100" />
 
-            <span className="relative h-8 w-8 flex-shrink-0 overflow-hidden rounded-md border border-border bg-secondary opacity-80 transition-all duration-300 group-hover:scale-110 group-hover:border-primary/40 group-hover:opacity-100">
+            <span className="relative h-8 w-8 flex-shrink-0 overflow-hidden rounded-md border border-border bg-secondary opacity-80 transition-all duration-300 group-hover:scale-110 group-hover:border-(--glow-from)/40 group-hover:opacity-100">
               {entry.icon ? (
-                <Image src={entry.icon} alt="" fill sizes="32px" className={entry.iconFill ? "object-cover" : "object-contain p-1"} />
+                <Image src={entry.icon} alt="" fill sizes="32px" className="object-contain p-1" />
               ) : (
                 <GenericIcon className="h-full w-full p-1.5 text-muted-foreground" />
               )}

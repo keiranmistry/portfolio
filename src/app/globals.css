@@ -144,11 +144,46 @@
     transition: background-color 0.2s ease, color 0.2s ease;
     background-image:
       radial-gradient(circle, color-mix(in oklch, var(--foreground) 10%, transparent) 1px, transparent 1px),
-      radial-gradient(760px circle at 8% 6%, color-mix(in oklch, #009ada 24%, transparent), transparent 62%),
-      radial-gradient(760px circle at 94% 96%, color-mix(in oklch, #ea0029 16%, transparent), transparent 62%);
-    background-size: 24px 24px, auto, auto;
-    background-repeat: repeat, no-repeat, no-repeat;
-    background-position: center, top left, bottom right;
+      /* Each corner glow is two soft, off-axis ellipses with a bell-shaped fade */
+      radial-gradient(max(620px, 72vw) max(620px, 95svh) at 4% 2%,
+        color-mix(in srgb, #009ada 27%, transparent) 0%,
+        color-mix(in srgb, #009ada 24.8%, transparent) 15%,
+        color-mix(in srgb, #009ada 19.4%, transparent) 30%,
+        color-mix(in srgb, #009ada 12.7%, transparent) 45%,
+        color-mix(in srgb, #009ada 6.8%, transparent) 60%,
+        color-mix(in srgb, #009ada 2.7%, transparent) 75%,
+        color-mix(in srgb, #009ada 0.7%, transparent) 88%,
+        transparent 100%),
+      radial-gradient(max(420px, 50vw) max(320px, 48svh) at 42% -6%,
+        color-mix(in srgb, #0266b1 13%, transparent) 0%,
+        color-mix(in srgb, #0266b1 12%, transparent) 15%,
+        color-mix(in srgb, #0266b1 9.4%, transparent) 30%,
+        color-mix(in srgb, #0266b1 6.1%, transparent) 45%,
+        color-mix(in srgb, #0266b1 3.2%, transparent) 60%,
+        color-mix(in srgb, #0266b1 1.3%, transparent) 75%,
+        color-mix(in srgb, #0266b1 0.3%, transparent) 88%,
+        transparent 100%),
+      radial-gradient(max(620px, 68vw) max(620px, 90svh) at 98% 100%,
+        color-mix(in srgb, #ea0029 19%, transparent) 0%,
+        color-mix(in srgb, #ea0029 17.5%, transparent) 15%,
+        color-mix(in srgb, #ea0029 13.7%, transparent) 30%,
+        color-mix(in srgb, #ea0029 8.9%, transparent) 45%,
+        color-mix(in srgb, #ea0029 4.8%, transparent) 60%,
+        color-mix(in srgb, #ea0029 1.9%, transparent) 75%,
+        color-mix(in srgb, #ea0029 0.5%, transparent) 88%,
+        transparent 100%),
+      radial-gradient(max(420px, 48vw) max(320px, 45svh) at 60% 107%,
+        color-mix(in srgb, #e22716 9%, transparent) 0%,
+        color-mix(in srgb, #e22716 8.3%, transparent) 15%,
+        color-mix(in srgb, #e22716 6.5%, transparent) 30%,
+        color-mix(in srgb, #e22716 4.2%, transparent) 45%,
+        color-mix(in srgb, #e22716 2.2%, transparent) 60%,
+        color-mix(in srgb, #e22716 0.9%, transparent) 75%,
+        color-mix(in srgb, #e22716 0.2%, transparent) 88%,
+        transparent 100%);
+    background-size: 24px 24px, auto, auto, auto, auto;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: center, 0 0, 0 0, 0 0, 0 0;
   }
 
   /* Basic overflow prevention */
@@ -184,6 +219,21 @@
 
 .m-badge span:nth-child(3) {
   background: linear-gradient(180deg, #ea0029, #e22716);
+}
+
+/* Logo-coloured hover tint for Education/Work rows. Strengths match how strongly
+   the blue --accent tints the page background in each theme. */
+.entry-glow {
+  --glow-strength: 10%;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--glow-from) var(--glow-strength), transparent),
+    color-mix(in srgb, var(--glow-to) var(--glow-strength), transparent)
+  );
+}
+
+.dark .entry-glow {
+  --glow-strength: 18%;
 }
 
 /* Thin themed scrollbar for internal panel scrolling */
