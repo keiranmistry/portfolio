@@ -1,3 +1,6 @@
+// Where I am right now: gets the green beacon on the globe. Must be a city below.
+export const currentCity = "Toronto";
+
 // Travel data structure for the travel map component
 export const travelData = {
   "ABW": {
@@ -198,9 +201,9 @@ export const travelData = {
       ]
     }
   },
-  "VGB": {
+  "VIR": {
     name: "US Virgin Islands",
-    flag: "VG",
+    flag: "VI",
     cities: {
       "St Thomas": [
         { year: "2017" }
