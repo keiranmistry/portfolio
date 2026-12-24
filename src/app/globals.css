@@ -3,6 +3,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Laptop-height windows: tighten spacing so the page fits without scrolling.
+   Phones (< 40rem wide) are excluded; they scroll normally. */
+@custom-variant short (@media (min-width: 40rem) and (max-height: 800px));
+@custom-variant shorter (@media (min-width: 40rem) and (max-height: 680px));
+/* Phones held sideways */
+@custom-variant landscape-phone (@media (max-height: 500px));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -122,7 +129,7 @@
 
   html {
     color-scheme: light;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
   }
 
@@ -132,7 +139,7 @@
 
   body {
     @apply bg-background text-foreground;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     transition: background-color 0.2s ease, color 0.2s ease;
     background-image:

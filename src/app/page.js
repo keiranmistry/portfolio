@@ -51,23 +51,23 @@ const item = {
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col sm:h-dvh sm:min-h-0 sm:overflow-hidden">
+    <div className="flex min-h-dvh flex-col">
       <motion.main
         variants={container}
         initial="hidden"
         animate="show"
-        className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center overflow-y-auto px-6 py-6 sm:py-8"
+        className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-6 py-6 sm:py-8 short:py-5 shorter:py-3"
       >
-        <motion.header variants={item} className="mb-5">
+        <motion.header variants={item} className="mb-5 short:mb-4 shorter:mb-3">
           <motion.h1
             initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text font-[family-name:var(--font-display)] text-5xl font-semibold leading-none tracking-tight text-transparent sm:text-6xl"
+            className="bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text font-[family-name:var(--font-display)] text-5xl font-semibold leading-none tracking-tight text-transparent max-[22rem]:text-4xl sm:text-6xl short:text-5xl shorter:text-4xl"
           >
             Keiran Mistry
           </motion.h1>
-          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base shorter:mt-2 shorter:text-sm">
             Looking to build{" "}
             <span className="relative font-medium text-foreground">
               data-driven
@@ -77,7 +77,7 @@ export default function Home() {
           </p>
         </motion.header>
 
-        <div className="space-y-4">
+        <div className="space-y-4 short:space-y-3 shorter:space-y-2">
           <motion.div variants={item}>
             <EntrySection label="Education" entries={educationEntries} />
           </motion.div>
@@ -91,7 +91,7 @@ export default function Home() {
 
         <motion.footer
           variants={item}
-          className="mt-5 flex items-center justify-between border-t border-border pt-4"
+          className="mt-5 flex items-center justify-between border-t border-border pt-4 short:mt-3 short:pt-3 shorter:mt-2 shorter:pt-2"
         >
           <nav className="flex items-center gap-1">
             {socials.map((social) => (

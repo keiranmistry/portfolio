@@ -47,7 +47,7 @@ const projects = [
 export default function Projects() {
   return (
     <section>
-      <h2 className="mb-2.5 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+      <h2 className="mb-2.5 short:mb-1.5 shorter:mb-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
         <span className="font-mono text-primary/70">//</span> Projects
       </h2>
 
@@ -60,22 +60,22 @@ export default function Projects() {
             rel="noopener noreferrer"
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            className="group relative -mx-2 flex w-full items-center gap-3 overflow-hidden rounded-lg px-2 py-2"
+            className="group relative -mx-2 flex w-full items-center gap-3 overflow-hidden rounded-lg px-2 py-2 short:py-1 shorter:py-0.5"
           >
             <span className="pointer-events-none absolute inset-0 -z-10 bg-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <span className="pointer-events-none absolute left-0 top-1/2 h-0 w-0.5 -translate-y-1/2 rounded-full bg-primary opacity-0 shadow-[0_0_8px_var(--primary)] transition-all duration-300 group-hover:h-5 group-hover:opacity-100" />
 
-            <span className="min-w-0 flex-1 truncate text-sm">
+            <span className="flex min-w-0 flex-1 flex-col text-sm sm:block sm:truncate">
               <span className="font-semibold text-foreground/90 transition-colors duration-300 group-hover:text-foreground">
                 {project.title}
               </span>
               <span className="text-muted-foreground/70 transition-colors duration-300 group-hover:text-muted-foreground">
-                {" "}
-                — {project.shortDescription}
+                <span className="hidden sm:inline"> — </span>
+                {project.shortDescription}
               </span>
             </span>
             <svg
-              className="h-3.5 w-3.5 flex-shrink-0 -translate-x-1 text-muted-foreground opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+              className="hidden h-3.5 w-3.5 flex-shrink-0 -translate-x-1 sm:block text-muted-foreground opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 const TravelMap = dynamic(() => import("@/components/TravelMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[560px] items-center justify-center text-sm text-muted-foreground">
+    <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
       Loading map…
     </div>
   ),
@@ -49,7 +49,7 @@ export default function TravelEasterEgg() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 landscape-phone:p-2 backdrop-blur-sm"
             onClick={handleClose}
           >
             <motion.div
@@ -57,7 +57,7 @@ export default function TravelEasterEgg() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 8 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="relative w-full max-w-3xl rounded-2xl border border-border bg-card p-5 sm:p-6"
+              className="relative w-full max-w-3xl rounded-2xl border border-border bg-card p-5 sm:p-6 landscape-phone:p-3"
               onClick={(e) => e.stopPropagation()}
             >
               <motion.button
@@ -72,7 +72,7 @@ export default function TravelEasterEgg() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </motion.button>
-              <div className="h-[500px] sm:h-[560px]">
+              <div className="h-[min(500px,calc(100dvh-5rem))] sm:h-[min(560px,calc(100dvh-5.5rem))] landscape-phone:h-[calc(100dvh-3rem)]">
                 <TravelMap />
               </div>
             </motion.div>
