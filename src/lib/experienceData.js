@@ -11,6 +11,14 @@ export const educationEntries = [
 export const workEntries = [
   {
     title: "Software Engineer",
+    company: "Super.com",
+    period: "Present",
+    icon: "/icons/super.png",
+    iconFill: true, // solid-background logo: fill the tile, no padding
+    url: "https://www.super.com",
+  },
+  {
+    title: "Software Engineer",
     company: "Northbridge Financial Corporation",
     period: "Jan. 2026 - Aug. 2026",
     icon: "/icons/nbicon.png",

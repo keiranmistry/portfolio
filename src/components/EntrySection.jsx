@@ -29,7 +29,7 @@ export default function EntrySection({ label, entries }) {
 
             <span className="relative h-8 w-8 flex-shrink-0 overflow-hidden rounded-md border border-border bg-secondary opacity-80 transition-all duration-300 group-hover:scale-110 group-hover:border-primary/40 group-hover:opacity-100">
               {entry.icon ? (
-                <Image src={entry.icon} alt="" fill sizes="32px" className="object-contain p-1" />
+                <Image src={entry.icon} alt="" fill sizes="32px" className={entry.iconFill ? "object-cover" : "object-contain p-1"} />
               ) : (
                 <GenericIcon className="h-full w-full p-1.5 text-muted-foreground" />
               )}

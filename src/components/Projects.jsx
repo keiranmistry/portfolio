@@ -36,12 +36,6 @@ const projects = [
     github: "https://github.com/keiranmistry/tiki-taka-toe",
     live: "https://tiki-taka-toe-kappa.vercel.app/",
   },
-  {
-    id: 5,
-    title: "Portfolio",
-    shortDescription: "Personal portfolio website",
-    github: "https://github.com/keiranmistry/portfolio",
-  },
 ];
 
 export default function Projects() {
